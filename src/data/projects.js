@@ -124,19 +124,79 @@ export const projects = [
     links: [{ label: "View on itch.io", href: "https://mirpkered.itch.io/zombie-swarm" }]
   },
   {
-    slug: "maze-adventure",
-    name: "Maze Adventure",
-    status: "Active Development",
+    slug: "arrow-adventure",
+    name: "Arrow Adventure",
+    status: "In Testing — Playable Now",
+    statusStyle: "testing",
+    pageTitle: "Arrow Adventure — In Testing | Mirpworks",
+    metaDescription: "Arrow Adventure is a mobile-first puzzle game in public testing. Play its curated campaign and share feedback with Mirpworks.",
+    canonicalUrl: "https://mirpworks.com/projects/arrow-adventure/",
     type: "Game",
     featured: false,
-    overview: "A mobile-friendly maze game focused on straightforward navigation, approachable play, and expandable Free Play difficulty options.",
+    overview: "A mobile-first puzzle game where players clear winding arrow paths in a safe sequence, studying each board and removing arrows with an open route.",
+    logo: {
+      src: "/assets/arrow-adventure-logo.webp",
+      alt: "Official Arrow Adventure logo over a bright winding path and mountain landscape.",
+      width: 1254,
+      height: 1254,
+      layout: "square"
+    },
+    systemsHeading: "Current gameplay",
+    systemsTitle: "Playable campaign features",
     systems: [
-      "Maze navigation",
-      "Free Play with multiple difficulty levels",
-      "Mobile-friendly interaction",
-      "Clear, readable presentation and compact play sessions"
+      "Twenty curated First Flight campaign levels",
+      "Winding arrow paths cleared in an order that lets each arrow exit safely",
+      "Three hearts and clear collision feedback",
+      "Selected later campaign levels feature black holes, countdown blockers, and a linked portal pair",
+      "Mobile-friendly controls, pinch-to-zoom, and board panning",
+      "Light, dark, and automatic appearance settings",
+      "Advertisement-free gameplay"
     ],
     principles: ["Mobile-first whenever practical", "Readability before decoration", "Accessibility is a feature", "Test before polishing"],
-    links: [{ label: "Play", href: "https://mirpkered.github.io/maze-adventure/" }]
+    links: [{ label: "Playtest Game", href: "https://mirpkered.github.io/arrow-adventure/", hideArrow: true }],
+    feedbackLink: {
+      label: "Send Feedback",
+      href: "mailto:contact@mirpworks.com?subject=Arrow%20Adventure%20%E2%80%94%20Playtest%20Feedback&body=I%27d%20like%20to%20share%20feedback%20about%3A%0A%0AGameplay%3A%0ADifficulty%3A%0AControls%3A%0AMobile%20compatibility%3A%0ABugs%3A%0ASuggestions%3A"
+    },
+    developmentNote: "Arrow Adventure is in public testing. Puzzle layouts, difficulty, mechanics, and presentation continue to evolve through playtesting; this is not a final release.",
+    hidePlaceholder: true
+  },
+  {
+    slug: "maze-adventure",
+    name: "Maze Adventure",
+    status: "In Testing — Playable Now",
+    statusStyle: "testing",
+    pageTitle: "Maze Adventure — In Testing | Mirpworks",
+    metaDescription: "Maze Adventure is a mobile-first maze puzzle game in public testing, with four classic Free Play difficulties and shaped mazes.",
+    canonicalUrl: "https://mirpworks.com/projects/maze-adventure/",
+    type: "Game",
+    featured: false,
+    overview: "A mobile-first maze puzzle game inspired by printed puzzle books. Explore classic and shaped mazes through continuous steering, permanent pencil tracing, and an approachable paper-inspired presentation.",
+    logo: {
+      src: "/assets/maze-adventure-logo.svg",
+      alt: "Official Maze Adventure logo with a small maze illustration and pencil-and-paper styling.",
+      width: 920,
+      height: 280,
+      layout: "wide"
+    },
+    systemsHeading: "Current gameplay",
+    systemsTitle: "Playable Free Play features",
+    systems: [
+      "Classic Mazes: Easy (7×7), Medium (10×10), Hard (15×15), and Expert (20×20), with no unlocks",
+      "Shaped Mazes: nine playable silhouettes",
+      "Continuous touch steering, with mouse, pen, and arrow-key controls",
+      "Wall-aware navigation, permanent pencil marks, and retracing through dead ends",
+      "Elapsed timer pauses when the page is hidden or unfocused",
+      "Two journal themes: Traveler’s Map and Camp at Dusk",
+      "Installable from iPhone Safari with offline app-shell support"
+    ],
+    principles: ["Mobile-first whenever practical", "Readability before decoration", "Accessibility is a feature", "Theme the surfaces, never rearrange the gameplay", "Test before polishing"],
+    links: [{ label: "Playtest Game", href: "https://mirpkered.github.io/maze-adventure/", hideArrow: true }],
+    feedbackLink: {
+      label: "Send Feedback",
+      href: "mailto:contact@mirpworks.com?subject=Maze%20Adventure%20%E2%80%94%20Playtest%20Feedback&body=I%27d%20like%20to%20share%20feedback%20about%3A%0A%0AGameplay%3A%0ADifficulty%3A%0AControls%3A%0AMobile%20compatibility%3A%0ABugs%3A%0ASuggestions%3A"
+    },
+    developmentNote: "Maze Adventure is in public testing. Maze generation, tracing controls, visual themes, and future gameplay modes continue to evolve. Adventure and story levels are not playable yet.",
+    hidePlaceholder: true
   }
 ];
