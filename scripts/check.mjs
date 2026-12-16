@@ -23,7 +23,7 @@ for (const route of requiredRoutes) {
     if (route === "/projects/trivia-generator/" && (!["trivia-generator-setup.jpg", "trivia-generator-text-game.jpg", "trivia-generator-image-game.jpg"].every(filename => html.includes(`/assets/${filename}`)) || !html.includes('aria-label="Trivia Generator screenshots"'))) failures.push("Trivia Generator page is missing its accessible screenshot gallery");
     if (["/projects/", "/projects/word-search-adventure/", "/projects/slabberjaws/", "/projects/trivia-generator/", "/projects/zombie-swarm/"].includes(route)) {
       for (const [slug, href, label] of [
-        ["word-search-adventure", "https://wordsearchadventure.onrender.com/", "Play"],
+        ["word-search-adventure", "https://wordsearchadventure.onrender.com/", "Play Game"],
         ["slabberjaws", "https://mirpkered.github.io/slabberjaws/", "Open App"],
         ["trivia-generator", "https://trivia-generator.onrender.com", "Open App"],
         ["zombie-swarm", "https://mirpkered.itch.io/zombie-swarm", "View on itch.io"]
