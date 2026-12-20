@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",
+    "postbuild": "npm run check",
     "check": "node scripts/check.mjs && node scripts/check-reviews.mjs"
   },
   "engines": {
