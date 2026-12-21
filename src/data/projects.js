@@ -41,6 +41,7 @@ export const projects = [
     overview: "There is a hole in the middle of town. Nobody knows why. Prepare in town, take a questionable job, descend into a dangerously absurd dungeon, and decide how much deeper to go before trying to get back.",
     artwork: {
       src: "/assets/why-is-there-a-hole-in-the-middle-of-town.png",
+      webp: "/assets/why-is-there-a-hole-in-the-middle-of-town-480.webp 480w, /assets/why-is-there-a-hole-in-the-middle-of-town-960.webp 960w",
       alt: "Official game artwork showing a deep hole at the center of a colorful town, with a goose and an adventurer nearby.",
       width: 1254,
       height: 1254

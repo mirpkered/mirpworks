@@ -43,6 +43,32 @@ for (const asset of ["assets/styles.css", "assets/responsive-fix.css", "assets/b
   try { await stat(resolve(dist, asset)); } catch { failures.push(`Missing asset: ${asset}`); }
 }
 
+// Guard the responsive sources and keep PNGs available as format fallbacks.
+const optimizedArtwork = [
+  ["hero", [[960, 60000], [1672, 150000]], ["index.html"]],
+  ["why-is-there-a-hole-in-the-middle-of-town", [[480, 95000], [960, 240000]], [
+    "index.html", "projects/index.html", "projects/why-is-there-a-hole-in-the-middle-of-town/index.html"
+  ]]
+];
+for (const [name, sizes, outputs] of optimizedArtwork) {
+  const srcset = sizes.map(([width]) => `/assets/${name}-${width}.webp ${width}w`).join(", ");
+  for (const output of outputs) {
+    const html = await readFile(resolve(dist, output), "utf8");
+    if (!html.includes(`type="image/webp" srcset="${srcset}"`) || !html.includes(`src="/assets/${name}.png"`)) {
+      failures.push(`${output} needs responsive WebP and a PNG fallback for ${name}`);
+    }
+  }
+  for (const [width, budget] of sizes) {
+    const asset = `assets/${name}-${width}.webp`;
+    try {
+      const data = await readFile(resolve(dist, asset));
+      if (data.toString("ascii", 0, 4) !== "RIFF" || data.toString("ascii", 8, 12) !== "WEBP" || data.length > budget) {
+        failures.push(`${asset} must be WebP and at most ${budget} bytes`);
+      }
+    } catch { failures.push(`Missing asset: ${asset}`); }
+  }
+}
+
 if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);

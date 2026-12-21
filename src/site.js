@@ -64,9 +64,15 @@ function layout({ title, description, path, content, bodyClass = "", canonicalUr
 </html>`;
 }
 
+function responsiveArtwork(artwork, { className, lazy = false, sizes }) {
+  const img = `<img${className ? ` class="${className}"` : ""} src="${artwork.src}" alt="${artwork.alt}"${lazy ? ' loading="lazy"' : ""} decoding="async" width="${artwork.width}" height="${artwork.height}">`;
+  if (!artwork.webp) return img;
+  return `<picture><source type="image/webp" srcset="${artwork.webp}" sizes="${sizes}">${img}</picture>`;
+}
+
 function projectCard(project, compact = false) {
   return `<article class="project-card${project.featured ? " featured" : ""}${compact ? " compact" : ""}">
-    ${project.logo ? `<div class="project-card-logo-panel project-card-logo-panel--${project.logo.layout}"><img class="project-card-logo" src="${project.logo.src}" alt="${project.logo.alt}" loading="lazy" decoding="async" width="${project.logo.width}" height="${project.logo.height}"></div>` : project.artwork ? `<img class="project-card-art" src="${project.artwork.src}" alt="${project.artwork.alt}" loading="lazy" decoding="async" width="${project.artwork.width}" height="${project.artwork.height}">` : ""}
+    ${project.logo ? `<div class="project-card-logo-panel project-card-logo-panel--${project.logo.layout}"><img class="project-card-logo" src="${project.logo.src}" alt="${project.logo.alt}" loading="lazy" decoding="async" width="${project.logo.width}" height="${project.logo.height}"></div>` : project.artwork ? `${responsiveArtwork(project.artwork, { className: "project-card-art", lazy: true, sizes: "auto, (min-width: 640px) 50vw, 100vw" })}` : ""}
     <div class="card-top"><span class="eyebrow">${project.type}</span>${project.status ? `<span class="status${project.statusStyle === "testing" ? " status-testing" : ""}">${project.status}</span>` : ""}</div>
     <div><h3><a href="/projects/${project.slug}/">${project.name}</a></h3>${compact ? "" : `<p>${project.overview}</p>`}</div>
     <div class="card-actions"><a class="text-link" href="/projects/${project.slug}/" aria-label="View ${project.name}">View project <span aria-hidden="true">↗</span></a>${project.links?.map(link => `<a class="text-link live-link" href="${link.href}" target="_blank" rel="noopener noreferrer">${link.label}${link.hideArrow ? "" : ` <span aria-hidden="true">↗</span>`}</a>`).join("") ?? ""}</div>
@@ -91,7 +97,7 @@ export const pages = [
       description: "Mirpworks is an independent game and application development studio.",
       path: "/",
       bodyClass: "home",
-      content: `<section class="hero"><div class="hero-art" aria-hidden="true"></div><div class="shell hero-inner"><p class="eyebrow">Independent game & application studio</p><h1 class="hero-logo">${brandLogo()}</h1><p class="hero-copy">Polished, approachable games and applications—made with thoughtful design, strong usability, and room for discovery.</p><a class="button" href="/projects/">Explore our projects <span aria-hidden="true">↗</span></a></div><p class="art-credit">Original studio artwork</p></section>
+      content: `<section class="hero"><picture class="hero-art" aria-hidden="true"><source type="image/webp" srcset="/assets/hero-960.webp 960w, /assets/hero-1672.webp 1672w" sizes="(max-width: 960px) 960px, 100vw"><img src="/assets/hero.png" alt="" width="1672" height="941" fetchpriority="high"></picture><div class="shell hero-inner"><p class="eyebrow">Independent game & application studio</p><h1 class="hero-logo">${brandLogo()}</h1><p class="hero-copy">Polished, approachable games and applications—made with thoughtful design, strong usability, and room for discovery.</p><a class="button" href="/projects/">Explore our projects <span aria-hidden="true">↗</span></a></div><p class="art-credit">Original studio artwork</p></section>
       <section class="section shell"><div class="section-heading"><div><p class="eyebrow">Selected work</p><h2>Projects in motion</h2></div><a class="text-link" href="/projects/">All projects <span aria-hidden="true">→</span></a></div><div class="project-grid feature-grid">${projects.filter(project => project.featured).map(project => projectCard(project)).join("")}</div></section>
       <section class="section ruled shell"><div class="section-heading"><div><p class="eyebrow">More from the studio</p><h2>In the workshop</h2></div></div><div class="compact-grid">${projects.filter(project => !project.featured).map(project => projectCard(project, true)).join("")}</div></section>
       <section class="studio-intro"><div class="shell split"><p class="eyebrow">About Mirpworks</p><div><h2>Thoughtful by design.<br>Built to last.</h2><p>Mirpworks is an independent studio exploring games and useful applications. We care about clear interfaces, accessible experiences, environmental storytelling, and foundations that remain maintainable over time.</p><a class="text-link" href="/about/">Meet the studio <span aria-hidden="true">→</span></a></div></div></section>`
@@ -213,7 +219,7 @@ for (const project of projects.filter(project => project.artwork || project.deve
   if (project.artwork) {
     const projectIndex = String(projects.indexOf(project) + 1).padStart(2, "0");
     const placeholder = `<div class="media-placeholder" role="img" aria-label="Media for ${project.name} will be added as development progresses"><span aria-hidden="true">MW—${projectIndex}</span><p>Project media<br>coming later</p></div>`;
-    const artwork = `<figure class="project-artwork"><img src="${project.artwork.src}" alt="${project.artwork.alt}" width="${project.artwork.width}" height="${project.artwork.height}" decoding="async"></figure>`;
+    const artwork = `<figure class="project-artwork">${responsiveArtwork(project.artwork, { sizes: "(max-width: 480px) calc(100vw - 3rem), 432px" })}</figure>`;
     if (!page.html.includes(placeholder)) throw new Error(`Project page template is missing the media slot for ${project.slug}`);
     page.html = page.html.replace(placeholder, artwork);
   }
