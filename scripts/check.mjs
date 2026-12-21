@@ -4,7 +4,20 @@ import { pages } from "../src/site.js";
 
 const dist = resolve("dist");
 const failures = [];
-const requiredRoutes = ["/", "/projects/", "/studio/", "/about/", "/contact/", "/projects/word-search-adventure/", "/projects/maze-adventure/", "/projects/arrow-adventure/", "/projects/winkbound/", "/projects/stillwater/", "/projects/slabberjaws/", "/projects/trivia-generator/", "/projects/zombie-swarm/"];
+// Keep expected launch destinations independent of the catalog being validated.
+const projectLaunchLinks = [
+  ["maze-adventure", "https://mirpkered.github.io/maze-adventure/", "Playtest Game"],
+  ["arrow-adventure", "https://mirpkered.github.io/arrow-adventure/", "Playtest Game"],
+  ["word-search-adventure", "https://wordsearchadventure.onrender.com/", "Play Game"],
+  ["lets-go-shall-we", "https://mirpkered.github.io/lets-go-shall-we/", "Play Direct Build"],
+  ["why-is-there-a-hole-in-the-middle-of-town", "https://mirpkered.github.io/why-is-there-a-hole-in-the-middle-of-town/", "Play Current Build"],
+  ["slabberjaws", "https://mirpkered.github.io/slabberjaws/", "Open App"],
+  ["trivia-generator", "https://trivia-generator.onrender.com", "Open App"],
+  ["zombie-swarm", "https://mirpkered.itch.io/zombie-swarm", "View on itch.io"]
+];
+const projectDetail = slug => `/projects/${slug}/`;
+const launchRoutes = new Set(["/projects/", ...projectLaunchLinks.map(([slug]) => projectDetail(slug))]);
+const requiredRoutes = ["/", "/studio/", "/about/", "/contact/", "/projects/winkbound/", "/projects/stillwater/", ...launchRoutes];
 
 for (const route of requiredRoutes) {
   const page = pages.find(item => item.path === route);
@@ -21,20 +34,15 @@ for (const route of requiredRoutes) {
     if (route === "/projects/zombie-swarm/" && (!html.includes("https://mirpkered.itch.io/zombie-swarm") || !html.includes('target="_blank" rel="noopener noreferrer"') || !html.includes("Commander Zombie"))) failures.push("Zombie Swarm page is missing expected project details or safe itch.io link attributes");
     if (route === "/projects/word-search-adventure/" && (!["word-search-adventure-menu.jpg", "word-search-adventure-gameplay.jpg", "word-search-adventure-adventure-map.jpg"].every(filename => html.includes(`/assets/${filename}`)) || !html.includes('aria-label="Word Search Adventure screenshots"'))) failures.push("Word Search Adventure page is missing its accessible screenshot gallery");
     if (route === "/projects/trivia-generator/" && (!["trivia-generator-setup.jpg", "trivia-generator-text-game.jpg", "trivia-generator-image-game.jpg"].every(filename => html.includes(`/assets/${filename}`)) || !html.includes('aria-label="Trivia Generator screenshots"'))) failures.push("Trivia Generator page is missing its accessible screenshot gallery");
-    if (["/projects/", "/projects/word-search-adventure/", "/projects/maze-adventure/", "/projects/arrow-adventure/", "/projects/slabberjaws/", "/projects/trivia-generator/", "/projects/zombie-swarm/"].includes(route)) {
-      for (const [slug, href, label] of [
-        ["maze-adventure", "https://mirpkered.github.io/maze-adventure/", "Playtest Game"],
-        ["arrow-adventure", "https://mirpkered.github.io/arrow-adventure/", "Playtest Game"],
-        ["word-search-adventure", "https://wordsearchadventure.onrender.com/", "Play Game"],
-        ["slabberjaws", "https://mirpkered.github.io/slabberjaws/", "Open App"],
-        ["trivia-generator", "https://trivia-generator.onrender.com", "Open App"],
-        ["zombie-swarm", "https://mirpkered.itch.io/zombie-swarm", "View on itch.io"]
-      ]) {
-        const expected = route === "/projects/" || route === `/projects/${slug}/`;
-        if (expected && (!html.includes(`href="${href}" target="_blank" rel="noopener noreferrer">${label}`) || !(html.includes(`href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`) || html.includes(`href="${href}" target="_blank" rel="noopener noreferrer">${label} <span`)))) failures.push(`${route} is missing the safe ${label} CTA for ${slug}`);
+    if (launchRoutes.has(route)) {
+      for (const [slug, href, label] of projectLaunchLinks) {
+        const expected = route === "/projects/" || route === projectDetail(slug);
+        const launchLink = `href="${href}" target="_blank" rel="noopener noreferrer">${label}`;
+        if (expected && ![`${launchLink}</a>`, `${launchLink} <span`].some(marker => html.includes(marker))) {
+          failures.push(`${route} is missing the safe ${label} CTA for ${slug}`);
+        }
         if (!expected && html.includes(`href="${href}"`)) failures.push(`${route} unexpectedly contains a live link for ${slug}`);
       }
-      if ((route === "/projects/winkbound/" || route === "/projects/stillwater/") && ["https://wordsearchadventure.onrender.com/", "https://mirpkered.github.io/slabberjaws/", "https://trivia-generator.onrender.com", "https://mirpkered.itch.io/zombie-swarm"].some(href => html.includes(href))) failures.push(`${route} unexpectedly contains a live project URL`);
     }
   } catch { failures.push(`Missing built file: ${page.output}`); }
 }
@@ -53,7 +61,9 @@ const optimizedArtwork = [
 for (const [name, sizes, outputs] of optimizedArtwork) {
   const srcset = sizes.map(([width]) => `/assets/${name}-${width}.webp ${width}w`).join(", ");
   for (const output of outputs) {
-    const html = await readFile(resolve(dist, output), "utf8");
+    // Missing pages are already reported by the route checks above.
+    const html = await readFile(resolve(dist, output), "utf8").catch(() => null);
+    if (html === null) continue;
     if (!html.includes(`type="image/webp" srcset="${srcset}"`) || !html.includes(`src="/assets/${name}.png"`)) {
       failures.push(`${output} needs responsive WebP and a PNG fallback for ${name}`);
     }
