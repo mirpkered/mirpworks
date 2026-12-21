@@ -2,6 +2,12 @@
 
 Version 1 of the official website for Mirpworks, an independent game and application development studio.
 
+## December 21, 2026 status
+
+**Live.** Project artwork is served in lighter responsive formats ([#3](https://github.com/mirpkered/mirpworks/pull/3)). Build checks cover the Maze and Arrow links ([#2](https://github.com/mirpkered/mirpworks/pull/2)), as well as the Let’s Go, Shall We? and Why Is There a Hole in the Middle of Town? project pages and launch destinations ([#4](https://github.com/mirpkered/mirpworks/pull/4)).
+
+**Next.** Add project entries or revise launch links when a project reaches an approved release milestone; validate the route and destination before publishing.
+
 ## Technology
 
 The site is generated with a small, dependency-free Node.js build. Shared layouts, project metadata, and page content live in `src/`; the production-ready static site is written to `dist/`. This keeps the site fast, easy to maintain, and straightforward to deploy on Cloudflare Pages.
