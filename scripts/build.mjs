@@ -28,7 +28,7 @@ await cp(resolve(root, "src/assets/hero.png"), resolve(dist, "assets/hero.png"))
 for (const filename of ["word-search-adventure-menu.jpg", "word-search-adventure-gameplay.jpg", "word-search-adventure-adventure-map.jpg", "trivia-generator-setup.jpg", "trivia-generator-text-game.jpg", "trivia-generator-image-game.jpg"]) {
   await cp(resolve(root, "src/assets", filename), resolve(dist, "assets", filename));
 }
-for (const filename of ["arrow-adventure-logo.webp", "maze-adventure-logo.svg"]) {
+for (const filename of ["arrow-adventure-logo.webp", "maze-adventure-logo.svg", "hero-960.webp", "hero-1672.webp", "why-is-there-a-hole-in-the-middle-of-town-480.webp", "why-is-there-a-hole-in-the-middle-of-town-960.webp"]) {
   await cp(resolve(root, "src/assets", filename), resolve(dist, "assets", filename));
 }
 await cp(resolve(root, "src/assets/why-is-there-a-hole-in-the-middle-of-town.png"), resolve(dist, "assets/why-is-there-a-hole-in-the-middle-of-town.png"));
