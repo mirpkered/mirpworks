@@ -25,7 +25,7 @@ export const projects = [
     type: "Game",
     featured: false,
     overview: "A mobile-first, bite-sized, choice-driven text RPG inspired by classic DOS-era interactive fiction.",
-    systems: ["Short, replayable runs and compact play sessions", "Touch-friendly 2×2 choice-button interaction", "Fair, foreshadowed risk without arbitrary instant-death traps", "Narrative continuity, environmental storytelling, and carrying one item forward after successful runs"],
+    systems: ["Short, replayable runs and compact play sessions", "Touch-friendly 2×2 choice-button interaction", "Fair, foreshadowed risk without arbitrary instant-death traps", "Narrative continuity, environmental storytelling, and persistent Gear and Relic rewards across runs"],
     principles: ["Readability before decoration", "Accessibility is a feature", "Environmental storytelling should enhance interaction"],
     links: [
       { label: "Playtest on itch.io", href: "https://mirpkered.itch.io/lets-go-shall-we" },
@@ -35,7 +35,7 @@ export const projects = [
   {
     slug: "why-is-there-a-hole-in-the-middle-of-town",
     name: "Why Is There a Hole in the Middle of Town?",
-    status: "In Development — Playable Now",
+    status: "On Hold — Public Build Available",
     type: "Game",
     featured: false,
     overview: "There is a hole in the middle of town. Nobody knows why. Prepare in town, take a questionable job, descend into a dangerously absurd dungeon, and decide how much deeper to go before trying to get back.",
@@ -46,7 +46,7 @@ export const projects = [
       width: 1254,
       height: 1254
     },
-    developmentNote: "Playable development build. Mechanics, balance, art, audio, dungeon generation, and content continue to evolve.",
+    developmentNote: "Development is on hold. The existing public build remains playable through Floor 3.",
     links: [{ label: "Play Current Build", href: "https://mirpkered.github.io/why-is-there-a-hole-in-the-middle-of-town/" }],
     systems: [
       "Turn-based, single-player exploration through procedurally evolving dungeons",
@@ -67,30 +67,31 @@ export const projects = [
   {
     slug: "winkbound",
     name: "Winkbound",
-    status: "Concept / Active Development",
+    status: "On Hold",
     type: "Game",
     featured: true,
-    overview: "A game project moving between concept work and active development.",
+    overview: "A game concept currently on hold.",
     systems: ["Core gameplay exploration", "Interaction design", "World and tone"],
     principles: ["Theme the surfaces, never rearrange the gameplay", "Test before polishing", "Cohesion over ornamentation"]
   },
   {
     slug: "stillwater",
     name: "Stillwater Camp Mystery",
-    status: "Concept Development",
+    status: "On Hold",
     type: "Game",
     featured: false,
-    overview: "A mystery game currently in concept development, with room for environmental storytelling to support discovery.",
+    overview: "A mystery game concept on hold, with environmental storytelling at its core.",
     systems: ["Mystery structure", "Environmental storytelling", "Player guidance"],
     principles: ["Environmental storytelling should enhance interaction", "Readability before decoration", "Test before polishing"]
   },
   {
     slug: "slabberjaws",
     name: "Slabberjaws",
-    status: "Active Development",
+    status: "On Hold",
     type: "Application",
     featured: false,
-    overview: "An application in active development with a focus on a clear, maintainable user experience.",
+    overview: "An application project focused on a clear, maintainable user experience.",
+    developmentNote: "Development is on hold. The existing app link remains available.",
     systems: ["Application workflow", "Responsive interface", "Maintainable foundations"],
     principles: ["Mobile-first whenever practical", "Accessibility is a feature", "Readability before decoration"],
     links: [{ label: "Open App", href: "https://mirpkered.github.io/slabberjaws/" }]
@@ -114,6 +115,8 @@ export const projects = [
   {
     slug: "zombie-swarm",
     name: "Zombie Swarm",
+    status: "On Hold",
+    developmentNote: "Development is on hold. The existing itch.io page remains available.",
     type: "Game",
     featured: false,
     overview: "A dark-comedy Unity game with a fixed elevated isometric / 2.5D view and retro pixel art. Gameplay involves a Commander Zombie, Basic Zombies, Civilians, and specialist characters.",
