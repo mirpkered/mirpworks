@@ -2,7 +2,15 @@
 
 Version 1 of the official website for Mirpworks, an independent game and application development studio.
 
-## December 21, 2026 status
+## December 30, 2026 documentation review
+
+The site remains a static studio showcase. The project catalog in `src/data/projects.js` drives the public cards and detail pages; editing it changes the published site. This documentation pass does not alter public project status or launch links.
+
+The current LGSW design supports capacity-based Gear slots (1/2/3), a separate Relic system, and a five-item bank; the public overview's “one item” wording is historical. The playable catalog reached 914 Adventures after the reviewed pilot. The Sunday task remains planning-only. Review public copy separately before changing it.
+
+Arrow and Maze remain playable prelaunch/testing builds, not final releases. Maze's QA zoom is restricted to Classic Expert, not normal play. The physical iPhone pass covers that specific QA flow only. The Hole project is on hold: its existing public build stops at Floor 3; Floor 4 is QA-only. Winkbound, Zombie Swarm, Stillwater Camp Mystery, and Slabberjaws are also on hold. Existing links may remain available without implying active development. Public status labels and copy need a separately approved review before changing the site.
+
+## December 21, 2026 status (historical)
 
 **Live.** Project artwork is served in lighter responsive formats ([#3](https://github.com/mirpkered/mirpworks/pull/3)). Build checks cover the Maze and Arrow links ([#2](https://github.com/mirpkered/mirpworks/pull/2)), as well as the Let’s Go, Shall We? and Why Is There a Hole in the Middle of Town? project pages and launch destinations ([#4](https://github.com/mirpkered/mirpworks/pull/4)).
 
